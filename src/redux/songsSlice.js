@@ -34,16 +34,24 @@ const songsSlice = createSlice({
       // --- sezioni Home ---
       .addCase(fetchSezione.pending, (state, action) => {
         const key = action.meta.arg.key
-        state.sezioni[key] = { items: [], status: 'loading', error: null }
+        // ricordo l'id della richiesta per riconoscerla se viene annullata
+        state.sezioni[key] = { items: [], status: 'loading', error: null, requestId: action.meta.requestId }
       })
       .addCase(fetchSezione.fulfilled, (state, action) => {
         const key = action.meta.arg.key
         state.sezioni[key] = { items: action.payload.slice(0, 8), status: 'succeeded', error: null }
       })
       .addCase(fetchSezione.rejected, (state, action) => {
-        // una richiesta annullata non è un vero errore
-        if (action.meta.aborted) return
         const key = action.meta.arg.key
+        if (action.meta.aborted) {
+          // Richiesta annullata: non è un errore. Se è ancora lei a essere "loading"
+          // la sezione torna "idle" (se nel frattempo ne è partita un'altra, non si tocca).
+          const sezione = state.sezioni[key]
+          if (sezione?.status === 'loading' && sezione.requestId === action.meta.requestId) {
+            sezione.status = 'idle'
+          }
+          return
+        }
         state.sezioni[key] = { items: [], status: 'failed', error: action.error.message }
       })
       // --- ricerca ---

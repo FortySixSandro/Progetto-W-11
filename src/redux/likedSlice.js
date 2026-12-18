@@ -15,13 +15,22 @@ const likedSlice = createSlice({
         state.items.splice(indice, 1)
       }
     },
+    // Svuota tutti i preferiti
+    clearLiked: (state) => {
+      state.items = []
+    },
   },
 })
 
-export const { toggleLike } = likedSlice.actions
+export const { toggleLike, clearLiked } = likedSlice.actions
 
 // Selettori
 export const selectLiked = (state) => state.liked.items
 export const selectIsLiked = (id) => (state) => state.liked.items.some((b) => b.id === id)
+
+// Valori derivati: non si salvano nello state, si calcolano dai preferiti
+export const selectNumeroLiked = (state) => state.liked.items.length
+export const selectDurataTotale = (state) =>
+  state.liked.items.reduce((totale, b) => totale + b.duration, 0)
 
 export default likedSlice.reducer
