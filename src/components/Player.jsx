@@ -12,15 +12,6 @@ import {
   toggleShuffle,
   setVolume,
 } from '../redux/playerSlice'
-import {
-  IconaPlay,
-  IconaPausa,
-  IconaPrecedente,
-  IconaSuccessivo,
-  IconaCasuale,
-  IconaRipeti,
-  IconaVolume,
-} from './Icone'
 import { formatDurata } from '../utils/formatDurata'
 
 const ETICHETTA_REPEAT = { off: 'Ripeti: no', all: 'Ripeti: coda', one: 'Ripeti: brano' }
@@ -121,10 +112,10 @@ function Player() {
             aria-pressed={casuale}
             title={casuale ? 'Casuale: sì' : 'Casuale: no'}
           >
-            <IconaCasuale />
+            <i className="bi bi-shuffle" aria-hidden="true" />
           </button>
           <button type="button" className="ctrl" onClick={precedente} disabled={!brano} aria-label="Precedente">
-            <IconaPrecedente />
+            <i className="bi bi-skip-start-fill" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -133,7 +124,7 @@ function Player() {
             disabled={!brano}
             aria-label={isPlaying ? 'Pausa' : 'Play'}
           >
-            {isPlaying ? <IconaPausa /> : <IconaPlay />}
+            <i className={'bi ' + (isPlaying ? 'bi-pause-fill' : 'bi-play-fill')} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -142,7 +133,7 @@ function Player() {
             disabled={!haSuccessivo}
             aria-label="Successivo"
           >
-            <IconaSuccessivo />
+            <i className="bi bi-skip-end-fill" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -151,8 +142,7 @@ function Player() {
             aria-label={ETICHETTA_REPEAT[repeat]}
             title={ETICHETTA_REPEAT[repeat]}
           >
-            <IconaRipeti />
-            {repeat === 'one' && <span className="ripeti-uno">1</span>}
+            <i className={'bi ' + (repeat === 'one' ? 'bi-repeat-1' : 'bi-repeat')} aria-hidden="true" />
           </button>
         </div>
         <div className="d-flex align-items-center gap-2 small tabular tempo-riga">
@@ -165,7 +155,7 @@ function Player() {
       </div>
 
       <div className="player-volume d-flex align-items-center gap-2">
-        <IconaVolume />
+        <i className="bi bi-volume-up-fill" aria-hidden="true" />
         <Form.Range
           min={0}
           max={1}

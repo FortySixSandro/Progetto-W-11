@@ -2,7 +2,6 @@ import { Navbar, Nav, Badge } from 'react-bootstrap'
 import { NavLink } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { selectNumeroLiked } from '../redux/likedSlice'
-import { IconaHome, IconaCuore } from './Icone'
 import SearchForm from './SearchForm'
 import ThemeToggle from './ThemeToggle'
 
@@ -20,11 +19,11 @@ function MobileBar() {
       </div>
       <Nav className="justify-content-around">
         <Nav.Link as={NavLink} to="/" end>
-          <IconaHome size={22} />
+          <i className="bi bi-house-door-fill" aria-hidden="true" />
           Home
         </Nav.Link>
         <Nav.Link as={NavLink} to="/preferiti">
-          <IconaCuore size={22} />
+          <i className="bi bi-heart" aria-hidden="true" />
           <span>
             Preferiti{' '}
             {numeroLiked > 0 && <Badge bg="success" pill>{numeroLiked}</Badge>}

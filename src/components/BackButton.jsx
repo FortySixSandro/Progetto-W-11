@@ -1,5 +1,4 @@
 import { useLocation, useNavigate } from 'react-router-dom'
-import { IconaIndietro } from './Icone'
 
 // Torna alla pagina precedente (navigate(-1)).
 // Se la pagina è la prima aperta (nessuna pagina precedente) il pulsante è disattivato.
@@ -17,7 +16,7 @@ function BackButton() {
       disabled={!haPrecedente}
       onClick={() => navigate(-1)}
     >
-      <IconaIndietro size={22} />
+      <i className="bi bi-chevron-left" aria-hidden="true" style={{ fontSize: 20 }} />
     </button>
   )
 }

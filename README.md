@@ -22,11 +22,11 @@ In basso c'è il player con coda, precedente e successivo, passaggio automatico 
 
 ## Grafica
 
-L'aspetto si ispira a Spotify, senza usare il suo logo. Ci sono pannelli separati per sidebar, contenuto e player, icone SVG disegnate a mano (`Icone.jsx`) e un tema scuro o chiaro che si cambia con un pulsante e si ricorda tra una visita e l'altra. Sotto i 936px la sidebar sparisce e compare una barra in basso con ricerca e navigazione. A 576px e meno player e barra diventano più compatti.
+L'aspetto si ispira a Spotify, senza usare il suo logo. Ci sono pannelli separati per sidebar, contenuto e player, le icone di Bootstrap Icons e un tema scuro o chiaro che si cambia con un pulsante e si ricorda tra una visita e l'altra. Sotto i 936px la sidebar sparisce e compare una barra in basso con ricerca e navigazione. A 576px e meno player e barra diventano più compatti.
 
 ## Cosa ho usato
 
-- React con Vite e React Bootstrap
+- React con Vite, React Bootstrap e Bootstrap Icons per le icone
 - React Router: `useParams`, `useSearchParams`, `useNavigate`, rotte annidate con `Outlet`
 - Redux Toolkit: `createSlice`, `createAsyncThunk` con annullamento della richiesta, `extraReducers`
 - RTK Query (`createApi`) per le pagine artista e album
@@ -48,7 +48,7 @@ npm run dev
 - `src/api`: chiamata al proxy Deezer (`deezer.js`) e RTK Query (`artistApi.js`)
 - `src/redux`: store, slice (`songsSlice`, `likedSlice`, `playerSlice`, `recentSlice`) e salvataggio nel browser (`storage.js`)
 - `src/context`: tema chiaro e scuro
-- `src/components`: Layout, Sidebar, barra mobile, Player, `Icone.jsx`, `BackButton.jsx`, card dei brani e `AlbumCard.jsx`, form di ricerca
+- `src/components`: Layout, Sidebar, barra mobile, Player, `BackButton.jsx`, card dei brani e `AlbumCard.jsx`, form di ricerca
 - `src/pages`: Home, SearchResults, Preferiti, ArtistPage, AlbumPage, NotFound
 - `src/utils`: ordinamento dei risultati e formato della durata
 - `src/test`: test e configurazione di Vitest

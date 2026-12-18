@@ -315,16 +315,13 @@ h3 {
   opacity: 0.4;
 }
 
-.ctrl.attivo {
-  color: var(--sf-accent);
+.ctrl .bi {
+  font-size: 20px;
+  line-height: 1;
 }
 
-.ripeti-uno {
-  position: absolute;
-  right: 2px;
-  bottom: 2px;
-  font-size: 0.6rem;
-  font-weight: 700;
+.ctrl.attivo {
+  color: var(--sf-accent);
 }
 
 .ctrl-play {
@@ -449,6 +446,11 @@ h3 {
   padding: 8px 0 12px;
 }
 
+.mobile-bar .nav-link .bi {
+  font-size: 22px;
+  line-height: 1;
+}
+
 .mobile-bar .nav-link {
   display: grid;
   place-items: center;
@@ -536,9 +538,8 @@ h3 {
     height: 28px;
   }
 
-  .ctrl svg {
-    width: 18px;
-    height: 18px;
+  .ctrl .bi {
+    font-size: 18px !important;
   }
 
   .ctrl-play {
@@ -560,9 +561,8 @@ h3 {
     font-size: 0.65rem;
   }
 
-  .mobile-bar .nav-link svg {
-    width: 20px;
-    height: 20px;
+  .mobile-bar .nav-link .bi {
+    font-size: 20px !important;
   }
 
   .mobile-bar .search-input {

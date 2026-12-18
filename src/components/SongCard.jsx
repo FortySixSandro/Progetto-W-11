@@ -1,7 +1,6 @@
 import { Card, Button } from 'react-bootstrap'
 import { Link, useInRouterContext } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
-import { IconaPlay, IconaPausa, IconaCuore } from './Icone'
 import { toggleLike, selectIsLiked } from '../redux/likedSlice'
 import { togglePlay, selectIsCurrentSong, selectIsSongPlaying } from '../redux/playerSlice'
 
@@ -34,7 +33,11 @@ function SongCard({ song, onPlay }) {
             aria-label={(inRiproduzione ? 'Pausa ' : 'Riproduci ') + song.title}
             onClick={premiPlay}
           >
-            {inRiproduzione ? <IconaPausa size={20} /> : <IconaPlay size={20} />}
+            <i
+              className={'bi ' + (inRiproduzione ? 'bi-pause-fill' : 'bi-play-fill')}
+              aria-hidden="true"
+              style={{ fontSize: 22 }}
+            />
           </Button>
         )}
       </div>
@@ -57,7 +60,7 @@ function SongCard({ song, onPlay }) {
           aria-label={piace ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'}
           onClick={() => dispatch(toggleLike(song))}
         >
-          <IconaCuore size={18} pieno={piace} />
+          <i className={'bi ' + (piace ? 'bi-heart-fill' : 'bi-heart')} aria-hidden="true" style={{ fontSize: 18 }} />
         </Button>
       </Card.Body>
     </Card>
