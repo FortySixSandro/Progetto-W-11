@@ -16,7 +16,7 @@ export const store = configureStore({
   },
   // il middleware di RTK Query gestisce cache e richieste
   middleware: (getDefault) => getDefault().concat(artistApi.middleware),
-  // Al avvio riprende preferiti e recenti salvati
+  // All'avvio riprende preferiti e recenti salvati
   preloadedState: loadState(),
 })
 
