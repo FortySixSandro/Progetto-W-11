@@ -55,6 +55,13 @@ const playerSlice = createSlice({
     prevTrack: (state) => {
       if (state.index > 0) state.index -= 1
     },
+    // Passa a un brano della coda (clic sulla lista "In coda"): non cambia la coda
+    goToTrack: (state, action) => {
+      const index = action.payload
+      if (!Number.isInteger(index) || index < 0 || index >= state.queue.length) return
+      state.index = index
+      state.isPlaying = true
+    },
     // Cicla: off -> all -> one -> off
     toggleRepeat: (state) => {
       const ordine = ['off', 'all', 'one']
@@ -71,7 +78,7 @@ const playerSlice = createSlice({
   },
 })
 
-export const { playQueue, togglePlay, nextTrack, prevTrack, toggleRepeat, toggleShuffle, setVolume } =
+export const { playQueue, togglePlay, nextTrack, prevTrack, toggleRepeat, toggleShuffle, setVolume, goToTrack } =
   playerSlice.actions
 
 // Selettori
@@ -84,6 +91,10 @@ export const selectIsCurrentSong = (id) => (state) =>
 // true se il brano con questo id è quello corrente e sta suonando
 export const selectIsSongPlaying = (id) => (state) =>
   state.player ? state.player.isPlaying && state.player.queue[state.player.index]?.id === id : false
+
+// Coda e posizione del brano corrente (sicuro se nello store non c'è il player)
+export const selectQueue = (state) => state.player?.queue ?? []
+export const selectQueueIndex = (state) => state.player?.index ?? -1
 
 export const selectHasNext = (state) =>
   state.player.index !== -1 &&

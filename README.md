@@ -20,7 +20,7 @@ Il cuore su ogni brano lo salva in `/preferiti`, dove si vedono conteggio e dura
 
 ### Player
 
-In basso c'è il player con coda, precedente e successivo, passaggio automatico al brano dopo, riproduzione casuale, ripeti (coda o brano) e volume. La barra di avanzamento si può cliccare. Sia quella sia la barra del volume si riempiono di verde fino al pallino bianco. Il tasto play sulle card segue quello che sta suonando: mostra Pausa sul brano in riproduzione e Play sugli altri.
+In basso c'è il player con coda, precedente e successivo, passaggio automatico al brano dopo, riproduzione casuale, ripeti (coda o brano) e volume. La barra di avanzamento si può cliccare. Sia quella sia la barra del volume si riempiono di verde fino al pallino bianco. Il tasto play sulle card segue quello che sta suonando: mostra Pausa sul brano in riproduzione e Play sugli altri. Sotto la ricerca, nella sidebar, c'è la lista "In coda": un clic su un brano ci salta. La copertina del brano che suona porta alla pagina del suo album.
 
 ## Grafica
 
@@ -50,7 +50,7 @@ npm run dev
 - `src/api`: chiamata al proxy Deezer (`deezer.js`) e RTK Query (`artistApi.js`)
 - `src/redux`: store, slice (`songsSlice`, `likedSlice`, `playerSlice`, `recentSlice`) e salvataggio nel browser (`storage.js`)
 - `src/context`: tema chiaro e scuro
-- `src/components`: Layout, Sidebar, barra mobile, Player, `BackButton.jsx`, card dei brani e `AlbumCard.jsx`, form di ricerca
+- `src/components`: Layout, Sidebar, barra mobile, Player, lista "In coda" (`QueueList.jsx`), `BackButton.jsx`, card dei brani e `AlbumCard.jsx`, form di ricerca
 - `src/pages`: Home, SearchResults, Preferiti, ArtistPage, AlbumPage, NotFound
 - `src/utils`: ordinamento dei risultati e formato della durata
 - `src/test`: test e configurazione di Vitest

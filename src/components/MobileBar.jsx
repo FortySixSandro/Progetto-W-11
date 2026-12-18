@@ -26,7 +26,7 @@ function MobileBar() {
           <i className="bi bi-heart" aria-hidden="true" />
           <span>
             Preferiti{' '}
-            {numeroLiked > 0 && <Badge bg="success" pill>{numeroLiked}</Badge>}
+            {numeroLiked > 0 && <Badge bg="secondary" pill className="badge-contatore">{numeroLiked}</Badge>}
           </span>
         </Nav.Link>
       </Nav>

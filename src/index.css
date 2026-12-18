@@ -267,9 +267,11 @@ h3 {
   border-radius: 500px;
 }
 
-.badge.bg-success {
-  background: var(--sf-accent) !important;
-  color: var(--sf-on-accent);
+/* contatore dei preferiti: grigio, così non sembra una notifica */
+.badge-contatore {
+  background: color-mix(in srgb, var(--sf-text) 22%, transparent) !important;
+  color: var(--sf-text);
+  font-weight: 600;
 }
 
 /* ===== Ricerca ===== */
@@ -586,4 +588,63 @@ h3 {
     width: 128px;
     height: 128px;
   }
+}
+
+/* ===== Coda dei brani (sidebar) ===== */
+.queue-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--sf-text);
+  text-align: left;
+}
+
+.queue-item:hover {
+  background: var(--sf-panel-hover);
+}
+
+.queue-item.corrente .queue-titolo {
+  color: var(--sf-accent);
+}
+
+.queue-testo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.queue-titolo,
+.queue-artista {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.queue-titolo {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.queue-artista {
+  color: var(--sf-muted);
+}
+
+.player-cover {
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.player-cover:hover img {
+  opacity: 0.85;
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link, useInRouterContext } from 'react-router-dom'
 import { Form, ProgressBar } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import {
@@ -24,6 +25,7 @@ function Player() {
   const brano = useSelector(selectCurrentTrack)
   const haSuccessivo = useSelector(selectHasNext)
 
+  const dentroRouter = useInRouterContext() // i link funzionano solo dentro il Router
   const audioRef = useRef(null)
   const [tempo, setTempo] = useState(0) // secondi già riprodotti
   const [durata, setDurata] = useState(0) // durata dell'anteprima
@@ -91,7 +93,14 @@ function Player() {
       <div className="player-info d-flex align-items-center gap-2">
         {brano ? (
           <>
-            <img src={brano.album.cover_small} alt="" width="56" height="56" className="rounded" style={{ objectFit: 'cover' }} />
+            {dentroRouter && brano.album.id !== undefined ? (
+              // la copertina porta alla pagina dell'album
+              <Link to={'/album/' + brano.album.id} aria-label={'Vai all\'album ' + brano.album.title} className="player-cover">
+                <img src={brano.album.cover_small} alt="" width="56" height="56" className="rounded" style={{ objectFit: 'cover' }} />
+              </Link>
+            ) : (
+              <img src={brano.album.cover_small} alt="" width="56" height="56" className="rounded" style={{ objectFit: 'cover' }} />
+            )}
             <div className="text-truncate">
               <div className="text-truncate small fw-bold">{brano.title}</div>
               <small className="text-muted-sf">{brano.artist.name}</small>

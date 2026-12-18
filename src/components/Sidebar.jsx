@@ -2,6 +2,7 @@ import { Nav, Badge } from 'react-bootstrap'
 import { NavLink } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { selectNumeroLiked } from '../redux/likedSlice'
+import QueueList from './QueueList'
 import SearchForm from './SearchForm'
 import ThemeToggle from './ThemeToggle'
 
@@ -21,11 +22,12 @@ function Sidebar() {
         <Nav.Link as={NavLink} to="/preferiti">
           <i className="bi bi-heart" aria-hidden="true" style={{ fontSize: 22 }} /> Preferiti
           {numeroLiked > 0 && (
-            <Badge bg="success" pill className="ms-auto">{numeroLiked}</Badge>
+            <Badge bg="secondary" pill className="badge-contatore ms-auto">{numeroLiked}</Badge>
           )}
         </Nav.Link>
       </Nav>
       <SearchForm />
+      <QueueList />
       <div className="mt-auto pt-4">
         <ThemeToggle />
       </div>
