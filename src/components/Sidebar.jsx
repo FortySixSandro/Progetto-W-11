@@ -1,0 +1,18 @@
+import { Nav } from 'react-bootstrap'
+import { NavLink } from 'react-router-dom'
+import SearchForm from './SearchForm'
+
+function Sidebar() {
+  return (
+    <aside className="sidebar p-3">
+      <h1 className="fs-4 mb-4">Spotify Redux</h1>
+      <Nav className="flex-column mb-4">
+        <Nav.Link as={NavLink} to="/" end>Home</Nav.Link>
+        <Nav.Link as={NavLink} to="/preferiti">Preferiti</Nav.Link>
+      </Nav>
+      <SearchForm />
+    </aside>
+  )
+}
+
+export default Sidebar
