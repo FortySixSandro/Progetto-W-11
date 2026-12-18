@@ -3,9 +3,9 @@ import { cercaBrani } from '../api/deezer'
 
 // Le 3 sezioni della Home: chiave + testo da cercare
 export const SEZIONI_HOME = [
-  { key: 'queen', titolo: 'Queen', query: 'queen' },
-  { key: 'eminem', titolo: 'Eminem', query: 'eminem' },
-  { key: 'daftpunk', titolo: 'Daft Punk', query: 'daft punk' },
+  { key: 'rhcp', titolo: 'Red Hot Chili Peppers', query: 'red hot chili peppers' },
+  { key: 'tool', titolo: 'Tool', query: 'tool' },
+  { key: 'deftones', titolo: 'Deftones', query: 'deftones' },
 ]
 
 // Carica una sezione della Home. Argomento: un oggetto di SEZIONI_HOME
@@ -21,7 +21,7 @@ export const searchSongs = createAsyncThunk(
 )
 
 const statoIniziale = {
-  sezioni: {}, // { queen: { items, status, error }, ... }
+  sezioni: {}, // { rhcp: { items, status, error }, ... }
   ricerca: { query: '', items: [], status: 'idle', error: null },
 }
 

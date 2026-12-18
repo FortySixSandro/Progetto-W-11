@@ -1,59 +1,64 @@
 import { Card, Button } from 'react-bootstrap'
 import { Link, useInRouterContext } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
+import { IconaPlay, IconaPausa, IconaCuore } from './Icone'
 import { toggleLike, selectIsLiked } from '../redux/likedSlice'
+import { togglePlay, selectIsCurrentSong, selectIsSongPlaying } from '../redux/playerSlice'
 
 // Una card con copertina, titolo, artista, play e cuore dei preferiti.
 // onPlay (facoltativo): cosa fare quando si preme play.
 function SongCard({ song, onPlay }) {
   const dispatch = useDispatch()
   const piace = useSelector(selectIsLiked(song.id))
+  // se questo brano è quello del player, il tasto fa play/pausa invece di ripartire
+  const corrente = useSelector(selectIsCurrentSong(song.id))
+  const inRiproduzione = useSelector(selectIsSongPlaying(song.id))
+  const premiPlay = () => (corrente ? dispatch(togglePlay()) : onPlay())
   // i link ad artista e album funzionano solo dentro il Router
   const dentroRouter = useInRouterContext()
 
   return (
     <Card className="song-card h-100">
-      {dentroRouter && song.album.id !== undefined ? (
-        <Link to={'/album/' + song.album.id} aria-label={'Vai all\'album ' + song.album.title}>
+      <div className="cover-wrap">
+        {dentroRouter && song.album.id !== undefined ? (
+          <Link to={'/album/' + song.album.id} aria-label={'Vai all\'album ' + song.album.title}>
+            <Card.Img variant="top" src={song.album.cover_medium} alt={song.album.title} />
+          </Link>
+        ) : (
           <Card.Img variant="top" src={song.album.cover_medium} alt={song.album.title} />
-        </Link>
-      ) : (
-        <Card.Img variant="top" src={song.album.cover_medium} alt={song.album.title} />
-      )}
-      <Card.Body className="d-flex flex-column">
-        <Card.Title className="fs-6 text-truncate">{song.title}</Card.Title>
-        <Card.Text className="small text-secondary text-truncate">
-          {dentroRouter ? (
-            <Link to={'/artista/' + encodeURIComponent(song.artist.name)} className="artist-link">
-              {song.artist.name}
-            </Link>
-          ) : (
-            song.artist.name
-          )}
-        </Card.Text>
-        <div className="d-flex justify-content-between align-items-center mt-auto">
-          {onPlay ? (
-            <Button
-              variant="success"
-              size="sm"
-              className="rounded-circle"
-              aria-label={'Riproduci ' + song.title}
-              onClick={onPlay}
-            >
-              ▶
-            </Button>
-          ) : (
-            <span />
-          )}
+        )}
+        {/* tasto play: compare sopra la copertina quando si passa il mouse */}
+        {onPlay && (
           <Button
-            variant="link"
-            className="like-btn p-0"
-            aria-label={piace ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'}
-            onClick={() => dispatch(toggleLike(song))}
+            className={'play-fab' + (inRiproduzione ? ' in-riproduzione' : '')}
+            aria-label={(inRiproduzione ? 'Pausa ' : 'Riproduci ') + song.title}
+            onClick={premiPlay}
           >
-            {piace ? '♥' : '♡'}
+            {inRiproduzione ? <IconaPausa size={20} /> : <IconaPlay size={20} />}
           </Button>
+        )}
+      </div>
+      <Card.Body className="d-flex justify-content-between align-items-start gap-2">
+        <div className="min-w-0">
+          <Card.Title className="fs-6 fw-bold text-truncate mb-0">{song.title}</Card.Title>
+          <Card.Text className="small text-truncate mb-0 text-muted-sf">
+            {dentroRouter ? (
+              <Link to={'/artista/' + encodeURIComponent(song.artist.name)} className="artist-link">
+                {song.artist.name}
+              </Link>
+            ) : (
+              song.artist.name
+            )}
+          </Card.Text>
         </div>
+        <Button
+          variant="link"
+          className={'like-btn p-0' + (piace ? ' attivo' : '')}
+          aria-label={piace ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'}
+          onClick={() => dispatch(toggleLike(song))}
+        >
+          <IconaCuore size={18} pieno={piace} />
+        </Button>
       </Card.Body>
     </Card>
   )

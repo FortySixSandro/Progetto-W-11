@@ -20,7 +20,7 @@ function Home() {
     <>
       {recenti.length > 0 && (
         <section className="mb-5">
-          <h2 className="fs-4 mb-3">Ascoltati di recente</h2>
+          <h2 className="fs-3 fw-bold mb-3">Ascoltati di recente</h2>
           <SongGrid songs={recenti} />
         </section>
       )}
@@ -28,7 +28,7 @@ function Home() {
         const dati = sezioni[s.key]
         return (
           <section key={s.key} className="mb-5">
-            <h2 className="fs-4 mb-3">{s.titolo}</h2>
+            <h2 className="fs-3 fw-bold mb-3">{s.titolo}</h2>
             <StatoCaricamento status={dati?.status} error={dati?.error} />
             {dati?.items.length > 0 && <SongGrid songs={dati.items} />}
           </section>

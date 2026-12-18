@@ -4,6 +4,7 @@ import { Form } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import { searchSongs } from '../redux/songsSlice'
 import SongGrid from '../components/SongGrid'
+import BackButton from '../components/BackButton'
 import StatoCaricamento from '../components/StatoCaricamento'
 import { CRITERI, ordinaBrani } from '../utils/ordina'
 
@@ -28,6 +29,7 @@ function SearchResults() {
 
   return (
     <>
+      <BackButton />
       <h2 className="fs-4 mb-3">Risultati per “{q}”</h2>
       <StatoCaricamento status={status} error={error} />
       {status === 'succeeded' && items.length === 0 && <p>Nessun risultato.</p>}

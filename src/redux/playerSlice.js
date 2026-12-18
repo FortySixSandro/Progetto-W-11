@@ -77,6 +77,14 @@ export const { playQueue, togglePlay, nextTrack, prevTrack, toggleRepeat, toggle
 // Selettori
 export const selectPlayer = (state) => state.player
 export const selectCurrentTrack = (state) => state.player.queue[state.player.index] ?? null
+// true se il brano con questo id è quello corrente (in play o in pausa).
+// Sicuri anche se nello store non c'è il player (alcuni test usano uno store ridotto).
+export const selectIsCurrentSong = (id) => (state) =>
+  state.player ? state.player.queue[state.player.index]?.id === id : false
+// true se il brano con questo id è quello corrente e sta suonando
+export const selectIsSongPlaying = (id) => (state) =>
+  state.player ? state.player.isPlaying && state.player.queue[state.player.index]?.id === id : false
+
 export const selectHasNext = (state) =>
   state.player.index !== -1 &&
   (state.player.index < state.player.queue.length - 1 ||

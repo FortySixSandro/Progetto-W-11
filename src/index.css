@@ -1,70 +1,211 @@
-/* Colori dei due temi (data-bs-theme sta sul tag <html>) */
+/* ===== Colori dei due temi (data-bs-theme sta sul tag <html>) ===== */
 :root,
 [data-bs-theme='dark'] {
   --sf-bg: #121212;
-  --sf-text: #fff;
+  --sf-text: #ffffff;
   --sf-panel: #181818;
-  --sf-side: #000;
-  --sf-border: #282828;
+  --sf-panel-hover: #242424;
+  --sf-side: #000000;
+  --sf-border: #2a2a2a;
   --sf-muted: #b3b3b3;
+  --sf-accent: #1ed760; /* verde */
+  --sf-accent-hover: #3be477;
+  --sf-on-accent: #000000; /* testo sul verde */
+  --sf-hero: #1f3a2a; /* inizio sfumatura del contenuto */
+  --sf-radius: 8px;
 }
 
 [data-bs-theme='light'] {
-  --sf-bg: #f5f5f5;
+  --sf-bg: #f6f6f6;
   --sf-text: #121212;
-  --sf-panel: #fff;
-  --sf-side: #e9e9e9;
-  --sf-border: #d0d0d0;
-  --sf-muted: #555;
+  --sf-panel: #ffffff;
+  --sf-panel-hover: #ececec;
+  --sf-side: #ebebeb;
+  --sf-border: #d9d9d9;
+  --sf-muted: #5f5f5f;
+  --sf-accent: #1db954;
+  --sf-accent-hover: #17a34a;
+  --sf-on-accent: #000000;
+  --sf-hero: #cfeedd;
+  --sf-radius: 8px;
 }
 
 body {
   background: var(--sf-bg);
   color: var(--sf-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Griglia: sidebar | contenuto, player sotto */
-.app-layout {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  grid-template-rows: 1fr 80px;
-  height: 100vh;
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
 }
 
-.sidebar {
-  background: var(--sf-side);
-  overflow-y: auto;
-}
-
-.sidebar .nav-link {
+.text-muted-sf {
   color: var(--sf-muted);
 }
 
-.sidebar .nav-link.active,
-.sidebar .nav-link:hover {
-  color: var(--sf-text);
+.tabular {
+  font-variant-numeric: tabular-nums;
+  color: var(--sf-muted);
+}
+
+/* ===== Layout: sidebar | contenuto, player sotto ===== */
+.app-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr); /* minmax evita lo scroll orizzontale */
+  grid-template-rows: minmax(0, 1fr) 88px;
+  gap: 8px;
+  padding: 8px;
+  height: 100vh;
+  background: var(--sf-side);
+}
+
+.sidebar {
+  background: var(--sf-panel);
+  border-radius: var(--sf-radius);
+  padding: 20px 12px;
+  overflow-y: auto;
+}
+
+.brand-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sf-accent);
+}
+
+.main-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
 }
 
 .content {
+  flex: 1;
+  background: linear-gradient(180deg, var(--sf-hero) 0, var(--sf-panel) 260px);
+  border-radius: var(--sf-radius);
   overflow-y: auto;
+  min-width: 0;
 }
 
 .player {
   grid-column: 1 / -1;
   background: var(--sf-panel);
-  border-top: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  border: 1px solid var(--sf-border); /* serve nel tema chiaro */
+  padding: 0 16px;
 }
 
-.song-card {
-  background: var(--sf-panel);
-  border: 0;
+/* ===== Sidebar ===== */
+.sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--sf-muted);
+  font-weight: 700;
+}
+
+.sidebar .nav-link:hover {
   color: var(--sf-text);
 }
 
+.sidebar .nav-link.active {
+  color: var(--sf-text);
+  background: var(--sf-panel-hover);
+}
+
+/* ===== Card dei brani ===== */
+.song-card {
+  background: color-mix(in srgb, var(--sf-text) 6%, transparent);
+  border: 0;
+  border-radius: var(--sf-radius);
+  padding: 12px;
+  color: var(--sf-text);
+  position: relative;
+  transition: background 0.2s;
+}
+
+.song-card:hover {
+  background: color-mix(in srgb, var(--sf-text) 12%, transparent);
+}
+
+.song-card .card-img-top {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.song-card .card-body {
+  padding: 12px 0 0;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+.cover-wrap {
+  position: relative;
+}
+
+.play-fab {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sf-accent);
+  color: var(--sf-on-accent);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.song-card:hover .play-fab,
+.song-card:focus-within .play-fab,
+.play-fab.in-riproduzione {
+  opacity: 1;
+  transform: none;
+}
+
+.play-fab:hover,
+.play-fab:active {
+  background: var(--sf-accent-hover);
+  color: var(--sf-on-accent);
+  transform: scale(1.06);
+}
+
+/* schermi touch: il play è sempre visibile */
+@media (hover: none) {
+  .play-fab {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .like-btn {
-  color: #1db954;
-  font-size: 1.4rem;
+  color: var(--sf-muted);
   text-decoration: none;
+  line-height: 1;
+}
+
+.like-btn:hover {
+  color: var(--sf-text);
+}
+
+.like-btn.attivo {
+  color: var(--sf-accent);
 }
 
 .artist-link {
@@ -77,13 +218,130 @@ body {
   text-decoration: underline;
 }
 
-.progress-click {
-  cursor: pointer;
-  padding: 6px 0; /* zona di clic più alta della barra */
+.cover-album {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  object-fit: cover;
+}
+
+/* ===== Pulsante indietro ===== */
+.back-btn {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 16px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--sf-text) 15%, transparent);
+  color: var(--sf-text);
+}
+
+.back-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--sf-text) 25%, transparent);
+}
+
+.back-btn:disabled {
+  opacity: 0.35;
+}
+
+/* ===== Pulsanti verdi a pillola ===== */
+.btn-success {
+  --bs-btn-bg: var(--sf-accent);
+  --bs-btn-border-color: var(--sf-accent);
+  --bs-btn-color: var(--sf-on-accent);
+  --bs-btn-hover-bg: var(--sf-accent-hover);
+  --bs-btn-hover-border-color: var(--sf-accent-hover);
+  --bs-btn-hover-color: var(--sf-on-accent);
+  --bs-btn-active-bg: var(--sf-accent);
+  --bs-btn-active-border-color: var(--sf-accent);
+  --bs-btn-active-color: var(--sf-on-accent);
+  --bs-btn-disabled-bg: var(--sf-accent);
+  --bs-btn-disabled-border-color: var(--sf-accent);
+  --bs-btn-disabled-color: var(--sf-on-accent);
+  font-weight: 700;
+  border-radius: 500px;
+}
+
+.btn-outline-danger,
+.btn-outline-secondary {
+  border-radius: 500px;
+}
+
+.badge.bg-success {
+  background: var(--sf-accent) !important;
+  color: var(--sf-on-accent);
+}
+
+/* ===== Ricerca ===== */
+.search-input {
+  background: var(--sf-panel-hover);
+  border: 1px solid transparent;
+  border-radius: 500px;
+  color: var(--sf-text);
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+.search-input:focus {
+  background: var(--sf-panel-hover);
+  color: var(--sf-text);
+  border-color: var(--sf-text);
+  box-shadow: none;
+}
+
+.search-input::placeholder {
+  color: var(--sf-muted);
+}
+
+/* ===== Player ===== */
+.ctrl {
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--sf-muted);
+  position: relative;
+  text-decoration: none;
+}
+
+.ctrl:hover:not(:disabled) {
+  color: var(--sf-text);
+}
+
+.ctrl:disabled {
+  opacity: 0.4;
+}
+
+.ctrl.attivo {
+  color: var(--sf-accent);
+}
+
+.ripeti-uno {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.ctrl-play {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sf-text);
+  color: var(--sf-bg);
+}
+
+.ctrl-play:hover:not(:disabled) {
+  color: var(--sf-bg);
+  transform: scale(1.06);
 }
 
 .player-info {
-  width: 220px;
+  width: 240px;
   min-width: 0;
 }
 
@@ -92,39 +350,240 @@ body {
 }
 
 .player-volume {
-  width: 150px;
+  width: 160px;
+  color: var(--sf-muted);
 }
 
-.main-area {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
+.progress-click {
+  cursor: pointer;
+  padding: 6px 0; /* zona di clic più alta della barra */
 }
 
-/* barra mobile nascosta di default */
+.player .progress {
+  --bs-progress-bg: color-mix(in srgb, var(--sf-text) 25%, transparent);
+  --bs-progress-bar-bg: var(--sf-accent);
+  --bs-progress-border-radius: 2px;
+  height: 4px !important;
+  overflow: visible; /* così il pallino non viene tagliato */
+}
+
+/* barra di avanzamento: parte già riprodotta in verde, pallino bianco alla fine */
+.player .progress-bar {
+  position: relative;
+  border-radius: 2px;
+  background-color: var(--sf-accent);
+}
+
+.player .progress-bar::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
+}
+
+/* volume: la variabile --fill (percentuale) la imposta il componente dal valore */
+.player .form-range {
+  --fill: 50%;
+  --sf-track: color-mix(in srgb, var(--sf-text) 25%, transparent);
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 16px;
+}
+
+.player .form-range:focus {
+  box-shadow: none;
+}
+
+/* Chrome, Edge, Safari: traccia con sfumatura verde | grigio */
+.player .form-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--sf-accent) var(--fill), var(--sf-track) var(--fill));
+}
+
+.player .form-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px; /* centra il pallino sulla traccia */
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Firefox: traccia grigia, parte a sinistra verde con ::-moz-range-progress */
+.player .form-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sf-track);
+}
+
+.player .form-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sf-accent);
+}
+
+.player .form-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== Barra mobile (nascosta di default) ===== */
 .mobile-bar {
   display: none !important;
+  background: var(--sf-side);
+  border-top: 1px solid var(--sf-border);
+  padding: 8px 0 12px;
 }
 
-/* Sotto 936px: sidebar nascosta, compare la barra mobile */
+.mobile-bar .nav-link {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  font-size: 0.7rem;
+  color: var(--sf-muted);
+}
+
+.mobile-bar .nav-link.active {
+  color: var(--sf-text);
+}
+
+/* ===== Sotto 936px: sidebar nascosta, barra mobile in basso ===== */
 @media (max-width: 935.98px) {
   .app-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto; /* contenuto, player, barra */
+    padding: 0;
+    gap: 8px 0; /* spazio tra contenuto, player e barra */
   }
 
   .sidebar {
     display: none;
   }
 
-  .mobile-bar {
-    display: flex !important;
+  .content {
+    border-radius: 0;
+    padding: 16px !important;
+  }
+
+  .player {
+    grid-column: 1;
+    margin: 0 8px;
+    height: 64px;
+    padding: 0 12px;
+    background: var(--sf-panel-hover);
+    border: 0;
   }
 
   .player-info {
+    display: flex !important;
+    width: auto;
+    flex: 1;
+  }
+
+  /* su mobile: niente riga tempo/barra e niente volume */
+  .player-center .tempo-riga,
+  .player-volume {
     display: none !important;
   }
 
-  .player-volume {
-    width: 100px;
+  .player-center {
+    flex: 0 0 auto;
+  }
+
+  .mobile-bar {
+    display: flex !important;
+  }
+}
+
+/* ===== 576px e meno: player e barra più compatti ===== */
+@media (max-width: 576px) {
+  .app-layout {
+    gap: 6px 0;
+  }
+
+  .player {
+    height: 56px;
+    margin: 0 6px;
+    padding: 0 8px;
+    gap: 8px !important;
+  }
+
+  .player-info img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .player-info {
+    gap: 8px !important;
+  }
+
+  .ctrl {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ctrl svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ctrl-play {
+    width: 32px;
+    height: 32px;
+  }
+
+  .player-center .d-flex {
+    gap: 4px !important;
+  }
+
+  .mobile-bar {
+    padding: 6px 0 8px;
+    gap: 4px !important;
+  }
+
+  .mobile-bar .nav-link {
+    padding: 2px 0;
+    font-size: 0.65rem;
+  }
+
+  .mobile-bar .nav-link svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mobile-bar .search-input {
+    padding: 6px 12px;
+  }
+}
+
+/* ===== Pagina artista ===== */
+.artist-photo {
+  object-fit: cover;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.album-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 576px) {
+  .artist-photo {
+    width: 128px;
+    height: 128px;
   }
 }

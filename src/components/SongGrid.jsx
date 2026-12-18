@@ -9,7 +9,7 @@ function SongGrid({ songs }) {
   const dispatch = useDispatch()
 
   return (
-    <Row xs={2} md={3} xl={4} className="g-3">
+    <Row xs={2} sm={3} lg={4} xxl={5} className="g-2 g-md-3">
       {songs.map((song, index) => (
         <Col key={song.id}>
           <SongCard song={song} onPlay={() => dispatch(playQueue({ queue: songs, index }))} />

@@ -13,13 +13,13 @@ function Preferiti() {
 
   return (
     <>
-      <h2 className="fs-4 mb-3">Preferiti</h2>
+      <h2 className="display-6 fw-bold mb-3">Preferiti</h2>
       {numero === 0 ? (
         <p>Non hai ancora brani preferiti. Premi il cuore su un brano!</p>
       ) : (
         <>
           <div className="d-flex align-items-center justify-content-between mb-3">
-            <p className="mb-0 text-secondary">
+            <p className="mb-0 text-muted-sf">
               {numero} {numero === 1 ? 'brano' : 'brani'} · {formatDurata(durataTotale)}
             </p>
             <div className="d-flex gap-2">
@@ -30,7 +30,7 @@ function Preferiti() {
               >
                 Riproduci tutti
               </Button>
-              <Button variant="outline-danger" size="sm" onClick={() => dispatch(clearLiked())}>
+              <Button variant="outline-secondary" size="sm" onClick={() => dispatch(clearLiked())}>
                 Svuota
               </Button>
             </div>

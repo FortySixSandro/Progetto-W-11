@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, Form, ProgressBar } from 'react-bootstrap'
+import { Form, ProgressBar } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import {
   selectPlayer,
@@ -12,6 +12,15 @@ import {
   toggleShuffle,
   setVolume,
 } from '../redux/playerSlice'
+import {
+  IconaPlay,
+  IconaPausa,
+  IconaPrecedente,
+  IconaSuccessivo,
+  IconaCasuale,
+  IconaRipeti,
+  IconaVolume,
+} from './Icone'
 import { formatDurata } from '../utils/formatDurata'
 
 const ETICHETTA_REPEAT = { off: 'Ripeti: no', all: 'Ripeti: coda', one: 'Ripeti: brano' }
@@ -79,7 +88,7 @@ function Player() {
   const percentuale = durata ? (tempo / durata) * 100 : 0
 
   return (
-    <footer className="player d-flex align-items-center gap-3 px-3">
+    <footer className="player d-flex align-items-center gap-3">
       <audio
         ref={audioRef}
         src={brano?.preview}
@@ -91,76 +100,78 @@ function Player() {
       <div className="player-info d-flex align-items-center gap-2">
         {brano ? (
           <>
-            <img src={brano.album.cover_small} alt="" width="48" height="48" />
+            <img src={brano.album.cover_small} alt="" width="56" height="56" className="rounded" style={{ objectFit: 'cover' }} />
             <div className="text-truncate">
-              <div className="text-truncate">{brano.title}</div>
-              <small className="text-secondary">{brano.artist.name}</small>
+              <div className="text-truncate small fw-bold">{brano.title}</div>
+              <small className="text-muted-sf">{brano.artist.name}</small>
             </div>
           </>
         ) : (
-          <span className="text-secondary">Nessun brano in riproduzione</span>
+          <span className="text-muted-sf">Nessun brano in riproduzione</span>
         )}
       </div>
 
       <div className="player-center flex-grow-1">
-        <div className="d-flex justify-content-center gap-2 mb-1">
-          <Button
-            variant={casuale ? 'success' : 'outline-secondary'}
-            size="sm"
+        <div className="d-flex justify-content-center align-items-center gap-2 mb-1">
+          <button
+            type="button"
+            className={'ctrl d-none d-md-grid' + (casuale ? ' attivo' : '')}
             onClick={() => dispatch(toggleShuffle())}
             aria-label={casuale ? 'Casuale: sì' : 'Casuale: no'}
             aria-pressed={casuale}
             title={casuale ? 'Casuale: sì' : 'Casuale: no'}
           >
-            🔀
-          </Button>
-          <Button variant="outline-secondary" size="sm" onClick={precedente} disabled={!brano} aria-label="Precedente">
-            ⏮
-          </Button>
-          <Button
-            variant="success"
-            size="sm"
+            <IconaCasuale />
+          </button>
+          <button type="button" className="ctrl" onClick={precedente} disabled={!brano} aria-label="Precedente">
+            <IconaPrecedente />
+          </button>
+          <button
+            type="button"
+            className="ctrl ctrl-play"
             onClick={() => dispatch(togglePlay())}
             disabled={!brano}
             aria-label={isPlaying ? 'Pausa' : 'Play'}
           >
-            {isPlaying ? '⏸' : '▶'}
-          </Button>
-          <Button
-            variant="outline-secondary"
-            size="sm"
+            {isPlaying ? <IconaPausa /> : <IconaPlay />}
+          </button>
+          <button
+            type="button"
+            className="ctrl"
             onClick={() => dispatch(nextTrack())}
             disabled={!haSuccessivo}
             aria-label="Successivo"
           >
-            ⏭
-          </Button>
-          <Button
-            variant={repeat === 'off' ? 'outline-secondary' : 'success'}
-            size="sm"
+            <IconaSuccessivo />
+          </button>
+          <button
+            type="button"
+            className={'ctrl d-none d-md-grid' + (repeat !== 'off' ? ' attivo' : '')}
             onClick={() => dispatch(toggleRepeat())}
             aria-label={ETICHETTA_REPEAT[repeat]}
             title={ETICHETTA_REPEAT[repeat]}
           >
-            {repeat === 'one' ? '🔂' : '🔁'}
-          </Button>
+            <IconaRipeti />
+            {repeat === 'one' && <span className="ripeti-uno">1</span>}
+          </button>
         </div>
-        <div className="d-flex align-items-center gap-2 small text-secondary">
+        <div className="d-flex align-items-center gap-2 small tabular tempo-riga">
           <span>{formatDurata(Math.floor(tempo))}</span>
           <div className="flex-grow-1 progress-click" onClick={cliccaBarra} data-testid="barra-avanzamento">
-            <ProgressBar now={percentuale} variant="success" style={{ height: 6 }} />
+            <ProgressBar now={percentuale} />
           </div>
           <span>{formatDurata(Math.floor(durata))}</span>
         </div>
       </div>
 
       <div className="player-volume d-flex align-items-center gap-2">
-        <span aria-hidden="true">🔊</span>
+        <IconaVolume />
         <Form.Range
           min={0}
           max={1}
           step={0.05}
           value={volume}
+          style={{ '--fill': volume * 100 + '%' }} // parte verde a sinistra del pallino
           aria-label="Volume"
           onChange={(e) => dispatch(setVolume(e.target.value))}
         />
