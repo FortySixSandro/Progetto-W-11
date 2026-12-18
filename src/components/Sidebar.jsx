@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { selectNumeroLiked } from '../redux/likedSlice'
 import SearchForm from './SearchForm'
+import ThemeToggle from './ThemeToggle'
 
 function Sidebar() {
   const numeroLiked = useSelector(selectNumeroLiked)
@@ -17,6 +18,9 @@ function Sidebar() {
         </Nav.Link>
       </Nav>
       <SearchForm />
+      <div className="mt-4">
+        <ThemeToggle />
+      </div>
     </aside>
   )
 }

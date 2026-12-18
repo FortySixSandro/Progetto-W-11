@@ -8,12 +8,18 @@ import { toggleLike, selectIsLiked } from '../redux/likedSlice'
 function SongCard({ song, onPlay }) {
   const dispatch = useDispatch()
   const piace = useSelector(selectIsLiked(song.id))
-  // il link all'artista funziona solo dentro il Router
+  // i link ad artista e album funzionano solo dentro il Router
   const dentroRouter = useInRouterContext()
 
   return (
     <Card className="song-card h-100">
-      <Card.Img variant="top" src={song.album.cover_medium} alt={song.album.title} />
+      {dentroRouter && song.album.id !== undefined ? (
+        <Link to={'/album/' + song.album.id} aria-label={'Vai all\'album ' + song.album.title}>
+          <Card.Img variant="top" src={song.album.cover_medium} alt={song.album.title} />
+        </Link>
+      ) : (
+        <Card.Img variant="top" src={song.album.cover_medium} alt={song.album.title} />
+      )}
       <Card.Body className="d-flex flex-column">
         <Card.Title className="fs-6 text-truncate">{song.title}</Card.Title>
         <Card.Text className="small text-secondary text-truncate">

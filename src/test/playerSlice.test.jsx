@@ -15,8 +15,8 @@ const avvia = (index = 0, repeat) => {
 }
 
 describe('playerSlice', () => {
-  it('stato iniziale: nessun brano, fermo, ripeti no, volume 0.7', () => {
-    expect(iniziale()).toEqual({ queue: [], index: -1, isPlaying: false, repeat: 'off', volume: 0.7 })
+  it('stato iniziale: nessun brano, fermo, casuale no, ripeti no, volume 0.7', () => {
+    expect(iniziale()).toEqual({ queue: [], index: -1, isPlaying: false, shuffle: false, repeat: 'off', volume: 0.7 })
   })
 
   describe('playQueue', () => {

@@ -9,6 +9,7 @@ import {
   nextTrack,
   prevTrack,
   toggleRepeat,
+  toggleShuffle,
   setVolume,
 } from '../redux/playerSlice'
 import { formatDurata } from '../utils/formatDurata'
@@ -19,7 +20,7 @@ const ETICHETTA_REPEAT = { off: 'Ripeti: no', all: 'Ripeti: coda', one: 'Ripeti:
 // l'elemento <audio> si comanda con useRef.
 function Player() {
   const dispatch = useDispatch()
-  const { queue, index, isPlaying, repeat, volume } = useSelector(selectPlayer)
+  const { queue, index, isPlaying, repeat, shuffle: casuale, volume } = useSelector(selectPlayer)
   const brano = useSelector(selectCurrentTrack)
   const haSuccessivo = useSelector(selectHasNext)
 
@@ -103,14 +104,21 @@ function Player() {
 
       <div className="player-center flex-grow-1">
         <div className="d-flex justify-content-center gap-2 mb-1">
-          <Button variant="outline-secondary" size="sm" disabled title="Shuffle: in arrivo">
+          <Button
+            variant={casuale ? 'success' : 'outline-secondary'}
+            size="sm"
+            onClick={() => dispatch(toggleShuffle())}
+            aria-label={casuale ? 'Casuale: sì' : 'Casuale: no'}
+            aria-pressed={casuale}
+            title={casuale ? 'Casuale: sì' : 'Casuale: no'}
+          >
             🔀
           </Button>
-          <Button variant="outline-light" size="sm" onClick={precedente} disabled={!brano} aria-label="Precedente">
+          <Button variant="outline-secondary" size="sm" onClick={precedente} disabled={!brano} aria-label="Precedente">
             ⏮
           </Button>
           <Button
-            variant="light"
+            variant="success"
             size="sm"
             onClick={() => dispatch(togglePlay())}
             disabled={!brano}
@@ -119,7 +127,7 @@ function Player() {
             {isPlaying ? '⏸' : '▶'}
           </Button>
           <Button
-            variant="outline-light"
+            variant="outline-secondary"
             size="sm"
             onClick={() => dispatch(nextTrack())}
             disabled={!haSuccessivo}

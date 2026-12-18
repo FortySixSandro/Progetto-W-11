@@ -10,7 +10,32 @@ export const artistApi = createApi({
       query: (nome) => `search?q=${encodeURIComponent(nome)}`,
       transformResponse: (risposta) => risposta.data ?? [],
     }),
+    // Dettagli di un album: l'API manda i brani senza il campo "album",
+    // quindi lo aggiungo io a ogni brano (serve a card e player).
+    getAlbum: builder.query({
+      query: (id) => `album/${encodeURIComponent(id)}`,
+      transformResponse: (album) => {
+        const infoAlbum = {
+          id: album.id,
+          title: album.title,
+          cover_small: album.cover_small,
+          cover_medium: album.cover_medium,
+          cover_big: album.cover_big,
+        }
+        return {
+          id: album.id,
+          title: album.title,
+          cover: album.cover_big,
+          artist: album.artist,
+          brani: (album.tracks?.data ?? []).map((b) => ({
+            ...b,
+            album: infoAlbum,
+            artist: { ...album.artist, ...b.artist },
+          })),
+        }
+      },
+    }),
   }),
 })
 
-export const { useSearchByArtistQuery } = artistApi
+export const { useSearchByArtistQuery, useGetAlbumQuery } = artistApi

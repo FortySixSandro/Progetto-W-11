@@ -7,6 +7,7 @@ const statoIniziale = {
   queue: [],
   index: -1, // -1 = nessun brano
   isPlaying: false,
+  shuffle: false, // riproduzione casuale (true = il brano successivo è scelto a caso)
   repeat: 'off', // 'off' | 'all' (ripete la coda) | 'one' (ripete il brano)
   volume: 0.7, // da 0 a 1
 }
@@ -29,17 +30,26 @@ const playerSlice = createSlice({
       if (state.index === -1) return
       state.isPlaying = !state.isPlaying
     },
-    // Brano successivo (anche per il passaggio automatico a fine brano)
-    nextTrack: (state) => {
-      if (state.index === -1) return
-      if (state.index < state.queue.length - 1) {
-        state.index += 1
-      } else if (state.repeat === 'all') {
-        state.index = 0
-      } else {
-        // fine della coda: si ferma
-        state.isPlaying = false
-      }
+    // Brano successivo (anche per il passaggio automatico a fine brano).
+    // Con la riproduzione casuale pesca un altro brano della coda.
+    // Il numero casuale arriva dall'action (prepare) così il reducer resta "puro".
+    nextTrack: {
+      reducer: (state, action) => {
+        if (state.index === -1) return
+        if (state.shuffle && state.queue.length > 1) {
+          // sceglie tra gli altri brani: salta l'indice attuale
+          const scelta = Math.floor(action.payload * (state.queue.length - 1))
+          state.index = scelta >= state.index ? scelta + 1 : scelta
+        } else if (state.index < state.queue.length - 1) {
+          state.index += 1
+        } else if (state.repeat === 'all') {
+          state.index = 0
+        } else {
+          // fine della coda: si ferma
+          state.isPlaying = false
+        }
+      },
+      prepare: () => ({ payload: Math.random() }),
     },
     // Brano precedente (al primo brano resta lì)
     prevTrack: (state) => {
@@ -50,6 +60,10 @@ const playerSlice = createSlice({
       const ordine = ['off', 'all', 'one']
       state.repeat = ordine[(ordine.indexOf(state.repeat) + 1) % ordine.length]
     },
+    // Attiva/disattiva la riproduzione casuale
+    toggleShuffle: (state) => {
+      state.shuffle = !state.shuffle
+    },
     setVolume: (state, action) => {
       // tengo il valore tra 0 e 1
       state.volume = Math.min(1, Math.max(0, Number(action.payload) || 0))
@@ -57,7 +71,7 @@ const playerSlice = createSlice({
   },
 })
 
-export const { playQueue, togglePlay, nextTrack, prevTrack, toggleRepeat, setVolume } =
+export const { playQueue, togglePlay, nextTrack, prevTrack, toggleRepeat, toggleShuffle, setVolume } =
   playerSlice.actions
 
 // Selettori
@@ -65,6 +79,8 @@ export const selectPlayer = (state) => state.player
 export const selectCurrentTrack = (state) => state.player.queue[state.player.index] ?? null
 export const selectHasNext = (state) =>
   state.player.index !== -1 &&
-  (state.player.index < state.player.queue.length - 1 || state.player.repeat === 'all')
+  (state.player.index < state.player.queue.length - 1 ||
+    state.player.repeat === 'all' ||
+    (state.player.shuffle && state.player.queue.length > 1))
 
 export default playerSlice.reducer
