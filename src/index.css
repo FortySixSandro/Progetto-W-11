@@ -267,11 +267,15 @@ h3 {
   border-radius: 500px;
 }
 
-/* contatore dei preferiti: grigio, così non sembra una notifica */
+/* contatore dei preferiti: solo il numero, senza sfondo né forma a pillola */
 .badge-contatore {
-  background: color-mix(in srgb, var(--sf-text) 22%, transparent) !important;
+  background: none !important;
+  border: 0;
+  border-radius: 0;
+  padding: 0 !important;
   color: var(--sf-text);
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 /* ===== Ricerca ===== */
@@ -498,10 +502,14 @@ h3 {
     flex: 1;
   }
 
-  /* su mobile: niente riga tempo/barra e niente volume */
-  .player-center .tempo-riga,
-  .player-volume {
+  /* su mobile: niente riga tempo/barra; il volume resta, più corto */
+  .player-center .tempo-riga {
     display: none !important;
+  }
+
+  .player-volume {
+    width: 110px;
+    flex: 0 0 auto;
   }
 
   .player-center {
@@ -529,6 +537,11 @@ h3 {
   .player-info img {
     width: 40px;
     height: 40px;
+  }
+
+  .player-volume {
+    width: 84px;
+    gap: 4px !important;
   }
 
   .player-info {
@@ -647,4 +660,15 @@ h3 {
 
 .player-cover:hover img {
   opacity: 0.85;
+}
+
+/* ===== 400px e meno: volume senza icona, per lasciare spazio al titolo ===== */
+@media (max-width: 400px) {
+  .player-volume {
+    width: 64px;
+  }
+
+  .player-volume .bi {
+    display: none;
+  }
 }

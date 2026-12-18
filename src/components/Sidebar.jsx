@@ -22,7 +22,7 @@ function Sidebar() {
         <Nav.Link as={NavLink} to="/preferiti">
           <i className="bi bi-heart" aria-hidden="true" style={{ fontSize: 22 }} /> Preferiti
           {numeroLiked > 0 && (
-            <Badge bg="secondary" pill className="badge-contatore ms-auto">{numeroLiked}</Badge>
+            <Badge bg="" className="badge-contatore ms-auto">{numeroLiked}</Badge>
           )}
         </Nav.Link>
       </Nav>
