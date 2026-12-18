@@ -46,3 +46,65 @@ body {
   font-size: 1.4rem;
   text-decoration: none;
 }
+
+.artist-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.artist-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.progress-click {
+  cursor: pointer;
+  padding: 6px 0; /* zona di clic più alta della barra */
+}
+
+.player-info {
+  width: 220px;
+  min-width: 0;
+}
+
+.player-center {
+  max-width: 600px;
+}
+
+.player-volume {
+  width: 150px;
+}
+
+.main-area {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* barra mobile nascosta di default */
+.mobile-bar {
+  display: none !important;
+}
+
+/* Sotto 936px: sidebar nascosta, compare la barra mobile */
+@media (max-width: 935.98px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobile-bar {
+    display: flex !important;
+  }
+
+  .player-info {
+    display: none !important;
+  }
+
+  .player-volume {
+    width: 100px;
+  }
+}

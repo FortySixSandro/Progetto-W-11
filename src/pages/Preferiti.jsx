@@ -1,6 +1,7 @@
 import { Button } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import { selectLiked, selectNumeroLiked, selectDurataTotale, clearLiked } from '../redux/likedSlice'
+import { playQueue } from '../redux/playerSlice'
 import { formatDurata } from '../utils/formatDurata'
 import SongGrid from '../components/SongGrid'
 
@@ -21,9 +22,18 @@ function Preferiti() {
             <p className="mb-0 text-secondary">
               {numero} {numero === 1 ? 'brano' : 'brani'} · {formatDurata(durataTotale)}
             </p>
-            <Button variant="outline-danger" size="sm" onClick={() => dispatch(clearLiked())}>
-              Svuota
-            </Button>
+            <div className="d-flex gap-2">
+              <Button
+                variant="success"
+                size="sm"
+                onClick={() => dispatch(playQueue({ queue: preferiti, index: 0 }))}
+              >
+                Riproduci tutti
+              </Button>
+              <Button variant="outline-danger" size="sm" onClick={() => dispatch(clearLiked())}>
+                Svuota
+              </Button>
+            </div>
           </div>
           <SongGrid songs={preferiti} />
         </>

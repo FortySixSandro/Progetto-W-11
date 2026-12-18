@@ -1,0 +1,70 @@
+import { createSlice } from '@reduxjs/toolkit'
+
+// Stato del player: la coda (lista da cui è partito il brano), il brano corrente
+// (indice nella coda), play/pausa, modalità ripeti e volume.
+// Il tempo di riproduzione NON sta qui: cambia ogni secondo e lo tiene il componente.
+const statoIniziale = {
+  queue: [],
+  index: -1, // -1 = nessun brano
+  isPlaying: false,
+  repeat: 'off', // 'off' | 'all' (ripete la coda) | 'one' (ripete il brano)
+  volume: 0.7, // da 0 a 1
+}
+
+const playerSlice = createSlice({
+  name: 'player',
+  initialState: statoIniziale,
+  reducers: {
+    // Fa partire il brano "index" della lista "queue".
+    // Anche recentSlice ascolta questa action (extraReducers).
+    playQueue: (state, action) => {
+      const { queue, index = 0 } = action.payload
+      if (!Array.isArray(queue) || queue.length === 0) return
+      if (index < 0 || index >= queue.length) return
+      state.queue = queue
+      state.index = index
+      state.isPlaying = true
+    },
+    togglePlay: (state) => {
+      if (state.index === -1) return
+      state.isPlaying = !state.isPlaying
+    },
+    // Brano successivo (anche per il passaggio automatico a fine brano)
+    nextTrack: (state) => {
+      if (state.index === -1) return
+      if (state.index < state.queue.length - 1) {
+        state.index += 1
+      } else if (state.repeat === 'all') {
+        state.index = 0
+      } else {
+        // fine della coda: si ferma
+        state.isPlaying = false
+      }
+    },
+    // Brano precedente (al primo brano resta lì)
+    prevTrack: (state) => {
+      if (state.index > 0) state.index -= 1
+    },
+    // Cicla: off -> all -> one -> off
+    toggleRepeat: (state) => {
+      const ordine = ['off', 'all', 'one']
+      state.repeat = ordine[(ordine.indexOf(state.repeat) + 1) % ordine.length]
+    },
+    setVolume: (state, action) => {
+      // tengo il valore tra 0 e 1
+      state.volume = Math.min(1, Math.max(0, Number(action.payload) || 0))
+    },
+  },
+})
+
+export const { playQueue, togglePlay, nextTrack, prevTrack, toggleRepeat, setVolume } =
+  playerSlice.actions
+
+// Selettori
+export const selectPlayer = (state) => state.player
+export const selectCurrentTrack = (state) => state.player.queue[state.player.index] ?? null
+export const selectHasNext = (state) =>
+  state.player.index !== -1 &&
+  (state.player.index < state.player.queue.length - 1 || state.player.repeat === 'all')
+
+export default playerSlice.reducer
