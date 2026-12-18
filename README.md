@@ -2,6 +2,8 @@
 
 Un clone di Spotify fatto con React, Redux Toolkit e React Router per il progetto della settimana 11. I brani arrivano dal proxy Deezer di Strive School e si ascoltano in anteprima (30 secondi). Non c'è una biografia degli artisti perché l'API non la fornisce.
 
+Il sito è online su Netlify: https://progetto-w-11.netlify.app/
+
 ## Cosa si può fare
 
 ### Navigare
